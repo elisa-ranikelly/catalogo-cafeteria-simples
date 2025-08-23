@@ -1,0 +1,295 @@
+@charset "UTF-8";
+
+.titulo-principal{
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #6b4226;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.subtitulo1{
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    color: #c97b63;
+    margin-bottom: 40px;
+    
+}
+
+.apresentacao{
+    display: flex; /* Organiza o conteúdo lado a lado */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    gap: 40px; /* Espaço entre imagem e texto */
+    max-width: 1000px; /* Largura máxima da seção */
+    margin: auto; /* Centraliza na tela */
+    padding: 40px;
+    flex-wrap: wrap; /* Permite quebrar em telas pequenas */
+}
+
+.apresentacao p{
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.apresentacao img{
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin: 0;
+    height: auto;
+}
+
+.descricao1{
+    font-size: large;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    color: #6b4226;
+    padding: 5px 15px;
+    
+}
+
+.cafeteria img{
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 50px 5px 15px rgba(0, 0, 0, 0.3);
+    
+}
+/*responsividade: */
+@media (max-width: 768px) {
+    .apresentacao {
+        flex-direction: column; /* Muda de lado a lado para em cima e embaixo */
+        text-align: center; /* Centraliza o texto */
+    }
+    .apresentacao img {
+        width: 90%; /* Faz a imagem ocupar quase toda a largura */
+        margin-bottom: 30px; /* Espaço abaixo da imagem */
+    }
+
+    .apresentacao p {
+        max-width: 100%; /* Permite que o texto use toda a largura */
+    }
+}
+
+.produtos{
+    display: flex; /* layout horizontal */
+    align-items: center; /* alinha topo da imagem com topo do texto */
+    gap: 30px; /* espaço entre imagem e lista */
+    background-color: #f5eadd; 
+    border-radius: 20px;
+    padding: 30px; /* espaçamento interno */
+    margin: 60px auto; /* centraliza horizontalmente e dá espaço vertical */
+    max-width: 1000px; /* limita a largura máxima */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* sombra suave */
+    flex-wrap: wrap; /* permite quebra em telas pequenas */
+}
+
+.imagem-cafe{
+    width: 250px;
+    height: auto;
+    border-radius: 20px;
+    margin-left: 40px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* sombra na imagem */
+    
+}
+
+.lista-produtos{
+    flex: 1; /* ocupa todo espaço restante */
+    font-family: "Montserrat", sans-serif;
+    color: #3b2d24; /* cor marrom escuro */
+}
+
+.lista-produtos h2{
+    position: relative;  /* necessário para posicionar o ::before */
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #6b4226;
+}
+
+.lista-produtos h2::before {
+    content: ""; /* necessário para criar o elemento */
+    position: absolute; /* posiciona em relação ao h2 */
+    left: -20px; /* posiciona 20px à esquerda do título */
+    top: 50%; /* centraliza verticalmente */
+    transform: translateY(-50%); /* ajusta o eixo Y para ficar central */
+    width: 5px; /* largura da linha */
+    height: 40px; /* altura da linha */
+    background-color: #c97b63; /* cor da linha, tom quente */
+    border-radius: 3px; /* bordas arredondadas na linha */
+}
+
+.lista-produtos ol {
+    font-weight: bold;
+    color: #6b4226;
+}
+
+.lista-produtos ol > li {
+    font-weight: bold;
+    color: #6b4226;
+}
+
+/* Destaca o primeiro item da lista */
+.lista-produtos ol > li:first-child {
+    font-weight: bold;
+    color: #6b4226;
+}
+
+/* Estilo para sublistas (ul dentro de li) */
+.lista-produtos ul {
+    list-style-type: disc;
+    margin-top: 10px;
+    padding-left: 25px;
+}
+
+/* Personaliza as bolinhas das sublistas com pseudo-elemento ::marker */
+.lista-produtos ul li::marker {
+    color: #c97b63; /* cor quente */
+    font-size: 1.2rem;
+}
+
+.lista-produtos ul li {
+    margin-bottom: 6px;
+    font-weight: normal;
+    font-size: 1rem;
+    color: #3e3e3e;
+}
+
+/* Muda a cor do item quando o usuário passa o mouse (hover) */
+.lista-produtos li:hover {
+    color: #c97b63; /* tom quente */
+    cursor: pointer; /* cursor de "clicável" */
+}
+
+/* Responsividade: em telas menores, deixa os elementos em coluna */
+@media (max-width: 768px) {
+    .produtos {
+        flex-direction: column; /* empilha imagem e lista */
+        align-items: center; /* centraliza itens */
+    }
+
+    .imagem-cafe {
+        width: 80%; /* imagem maior na tela pequena */
+        margin-bottom: 20px;
+    }
+
+    .lista-produtos {
+        text-align: center; /* texto centralizado */
+    }
+
+    /* As listas ainda ficam alinhadas à esquerda para leitura */
+    .lista-produtos ol,
+    .lista-produtos ul {
+        text-align: left;
+        margin: 0 auto;
+    }
+}
+
+.pedido-online {
+    background-color: #fbeee0;
+    padding: 40px 20px;
+    border-radius: 16px;
+    margin: 60px auto;
+    max-width: 900px;
+    font-family: "Montserrat", sans-serif;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.pedido-online h2 {
+    color: #6b4226;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.pedido-online p {
+    color: #3b2d24;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.pedido-online ol {
+    text-align: left;
+    margin: 0 auto 30px;
+    max-width: 700px;
+    color: #6b4226;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.pedido-online ol li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* Botões personalizados */
+.botao {
+    background-color: #c97b63;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.botao:hover {
+    background-color: #6b4226;
+}
+
+.instagram-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.instagram-link img {
+    width: 30px;
+    height: 30px;
+}
+
+.arroba {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #c97b63;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .pedido-online {
+        padding: 30px 15px;
+    }
+
+    .pedido-online ol {
+        padding-left: 20px;
+    }
+
+    .pedido-online h2 {
+        font-size: 1.6rem;
+    }
+
+    .pedido-online p,
+    .pedido-online ol li {
+        font-size: 1rem;
+    }
+}
+
+body{
+    text-align: center;
+    background-color: #fdf6ec;
+    margin: 0;
+    padding: 0;
+}
+
